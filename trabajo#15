@@ -1,0 +1,55 @@
+import java.util.Scanner;
+public class TarjetaDebito
+{
+    private String numeroTarjeta;
+    private String pin;
+    //private CuentaBancaria cuentaAsociada;
+    
+    String[] pines = {"089"};
+    
+    public TarjetaDebito(String numeroTarjeta, String pin){
+        this.numeroTarjeta = numeroTarjeta;
+        this.pin = pin;
+    }
+    
+    public void setPin(String newPin){
+        this.pin = newPin;
+    }
+    
+    public void setNumeroTarjeta(String newNumeroTarjeta){
+        this.numeroTarjeta = newNumeroTarjeta;
+    }
+    
+    public String getNumeroTarjeta(){
+        return numeroTarjeta;
+    }
+    
+    public boolean validarPin(/*String pinIngresado*/){
+        if (this.pin.equals(pines[0])){
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
+    
+    /*public CuentaBancaria getCuentaAsociada(){
+        return cuentaAsociada;
+    }*/
+    
+	public static void main(String[] args) {
+        TarjetaDebito card = new TarjetaDebito("Null", "Null");
+        Scanner scanner = new Scanner(System.in);
+        
+		System.out.println("Ingrese su número de tarjeta:");
+		String numeroTarjeta = scanner.nextLine();
+		card.setNumeroTarjeta(numeroTarjeta);
+		
+		System.out.println("Ingrese su clave PIN:");
+		String pin = scanner.nextLine();
+		card.setPin(pin);
+		
+		System.out.println("Número de Tarjeta:" + card.getNumeroTarjeta());
+		System.out.println("Número de Tarjeta:" + card.validarPin());
+	}
+}
